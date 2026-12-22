@@ -1,23 +1,18 @@
 class Solution {
 public:
     vector<int> topKFrequent(vector<int>& nums, int k) {
-        unordered_map<int, int> hash;
-        for (int i = 0; i < nums.size(); i++) {
-            hash[nums[i]]++;
+        unordered_map<int,int> mp;
+        vector<int> res;
+        for(int num:nums){
+            mp[num]++;
         }
-        vector<pair<int, int>> res;
-        for (auto it = hash.begin(); it != hash.end(); it++) {
-            res.push_back({it->first, it->second});
-        }
-        sort(res.begin(), res.end(), [](pair<int, int> a, pair<int, int> b) {
-            return a.second > b.second;
+        vector<pair<int,int>> v(mp.begin(),mp.end());
+        sort(v.begin(),v.end(),[](auto &a,auto &b){
+            return a.second>b.second;
         });
-
-        vector<int> res2;
-        for (int i = 0; i < k; i++) {
-            res2.push_back(res[i].first);
+        for(int i=0;i<k;i++){
+            res.push_back(v[i].first);
         }
-
-        return res2;
+        return res;
     }
 };
