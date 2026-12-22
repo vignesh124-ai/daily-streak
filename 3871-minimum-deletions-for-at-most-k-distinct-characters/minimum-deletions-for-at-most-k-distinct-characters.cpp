@@ -12,14 +12,9 @@ public:
         }
         sort(freq.begin(),freq.end());
         int sz=mp.size();
-        if(sz==k){
-            return 0;
-        }
-        int p=0;
-        while(sz>k){
+      
+        for(int p=0;p<sz-k;p++){
             res+=freq[p];
-            p++;
-            sz--;
         }
         return res;
     }
