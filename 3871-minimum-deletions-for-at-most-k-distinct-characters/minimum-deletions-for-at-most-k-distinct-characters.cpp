@@ -10,6 +10,9 @@ public:
             }
             freq[c-'a']++;
         }
+        if(sz<=k){
+            return 0;
+        }
         sort(freq.begin(),freq.end());
         for(int f:freq){
             if(sz<=k){
