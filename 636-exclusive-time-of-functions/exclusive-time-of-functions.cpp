@@ -1,0 +1,31 @@
+class Solution {
+public:
+    vector<int> exclusiveTime(int n, vector<string>& logs) {
+
+        vector<int> ans(n, 0);
+        stack<pair<int, int>> cur;
+        int prevTime = 0;
+
+        for (auto& s : logs) {
+
+            int id = stoi(s.substr(0, s.find(':')));
+            int time = stoi(s.substr(s.rfind(':') + 1));
+            if (s.find('e') != string::npos) {
+
+                ans[id] += time - prevTime + 1;
+                cur.pop();
+                prevTime = time + 1;
+            } else {
+
+                if (!cur.empty()) {
+                    ans[cur.top().first] += time - prevTime;
+                }
+
+                cur.push({id, time});
+                prevTime = time;
+            }
+        }
+
+        return ans;
+    }
+};
